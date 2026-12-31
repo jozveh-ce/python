@@ -1,0 +1,28 @@
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sandbox folders created by the Git exercises
+playground/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Website build output (tools/build_site.py)
+_site/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+*.sqlite3

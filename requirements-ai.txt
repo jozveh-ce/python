@@ -1,0 +1,7 @@
+# Chapters 8–11. CPU only; no external dataset downloads.
+-r requirements.txt
+numpy>=2.0,<3
+pandas>=2.2.3,<4
+matplotlib>=3.9,<4
+scipy>=1.15,<2
+scikit-learn>=1.6,<2
