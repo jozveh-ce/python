@@ -58,24 +58,26 @@ def source(cell):
     return ''.join(cell['source'])
 
 
-def answers():
+def answers(key='ANSWER_KEYS'):
     tree = ast.parse((LESSONS/'quiz.py').read_text(encoding='utf-8'))
     for entry in tree.body:
-        if isinstance(entry, ast.Assign) and getattr(entry.targets[0], 'id', None) == 'ANSWER_KEYS':
+        if isinstance(entry, ast.Assign) and getattr(entry.targets[0], 'id', None) == key:
             return ast.literal_eval(entry.value)
     raise ValueError('Missing quiz keys')
 
 
 def course():
     keys = answers()
+    exams = answers('EXAM_KEYS')
     pages = []
     for path in sorted(LESSONS.glob('[0-9]*/*.ipynb')):
         nb = json.loads(path.read_text(encoding='utf-8'))
         meta = nb['metadata']['lesson']
         assert meta['module'] == path.parent.name and meta['track'] == TRACK
         lid = meta['id']
-        pages.append(dict(nb=nb, meta=meta, path=path, id=lid, page=f'{path.parent.name}/{path.stem}.html', keys=keys[lid]))
+        pages.append(dict(nb=nb, meta=meta, path=path, id=lid, page=f'{path.parent.name}/{path.stem}.html', keys=keys[lid], exam=exams.get(meta.get('chapter_exam'),[])))
     assert len(pages) == len(set(v['id'] for v in pages)) == len(keys)
+    assert sum(bool(p['exam']) for p in pages) == len(COURSE['modules'])
     return pages
 
 
@@ -184,9 +186,10 @@ def home(pages, image_count):
             search = H(' '.join(dict.fromkeys(keywords)))
             items.append(f'''<li data-keywords="{search}"><a data-lesson="{p['id']}" href="{p['page']}"><b>{label(p['id'])}</b><span class="name">{H(meta['title_fa'])}</span><time title="{LEVELS[meta['level']]}">{fa(meta['duration_minutes'])} دقیقه</time></a></li>''')
         assert items, module
-        cards.append(f'''<section class="block" style="--color:{color}" id="unit-{index}"><h3><span class="num">{fa(f'{index:02}')}</span>{H(title)}</h3><ul>{''.join(items)}</ul></section>''')
-    questions = sum(len(p['keys']) for p in pages)
-    exercises = sum(source(c).count('پاسخ پیشنهادی تمرین') for p in pages for c in p['nb']['cells'])
+        end = next(p for p in pages if p['meta']['module']==module and p['exam'])
+        cards.append(f'''<section class="block" style="--color:{color}" id="unit-{index}"><h3><span class="num">{fa(f'{index:02}')}</span>{H(title)}</h3><ul>{''.join(items)}</ul><div class="chapter-actions"><a href="{end['page']}#chapter-exam">آزمون فصل {fa(index)} · {fa(len(end['exam']))} سناریو ←</a></div></section>''')
+    questions = sum(len(p['keys']) + len(p['exam']) for p in pages)
+    exercises = len(pages) + sum(source(c).count('پاسخ پیشنهادی تمرین') for p in pages for c in p['nb']['cells'])
     hours = round(sum(p['meta']['duration_minutes'] for p in pages)/60)
     counters = [(len(pages),'درس'),(questions,'پرسش'),(exercises,'تمرین'),(image_count,'تصویر'),(hours,'ساعت')]
     metrics = ''.join(f'<div><b>{fa(number)}</b>{title}</div>' for number,title in counters)
@@ -201,12 +204,18 @@ def home(pages, image_count):
     <input class="search" type="search" id="search" placeholder="{H(COURSE['search'])}" aria-label="جست‌وجوی درس"></div>
     <div class="between micro"><span id="count">فهرست همهٔ درس‌ها</span><span>پیشرفت فقط در این مرورگر ذخیره می‌شود.</span></div><span class="meter"><span style="width:0"></span></span>
     <p id="empty" hidden>درسی پیدا نشد. واژهٔ کوتاه‌تری را امتحان کنید.</p><div class="grid">{''.join(cards)}</div></section>
-    <h2 id="cheatsheet">برای مرور و تمرین</h2><div class="buttons"><a class="btn" href="{PDF}">برگهٔ مرور برای چاپ · PDF</a><a class="btn" href="{ZIP}">نوت‌بوک‌ها و فایل‌های لازم · ZIP</a><a class="btn" href="{REPO}">مخزن و منابع</a></div>
-    <p class="micro">زمان‌ها تقریبی‌اند و زمان پروژه‌های مستقل را شامل نمی‌شوند. شش آزمایش تعاملی در درس‌های ۱٫۱، ۱٫۴، ۲٫۱، ۸٫۱، ۸٫۳ و ۱۰٫۳ دارید. روی سایت می‌توانید متن، کد و خروجی را بخوانید و به پرسش‌ها جواب بدهید؛ برای تغییر و اجرای کد، کل بسته را بگیرید.</p>
+    <h2 id="cheatsheet">برای مرور و تمرین</h2><div class="buttons"><a class="btn" href="{PDF}">برگهٔ مرور برای چاپ · PDF</a><a class="btn" href="{ZIP}">Notebook‌ها و Fileهای لازم · ZIP</a><a class="btn" href="{REPO}">مخزن و منابع</a></div>
+    <p class="micro">زمان‌ها مربوط به بخش اصلی درس‌اند؛ برای تمرین‌های تکمیلی، آزمون فصل و پروژه‌ها زمان جداگانه بگذارید. شش آزمایش تعاملی در درس‌های ۱٫۱، ۱٫۴، ۲٫۱، ۸٫۱، ۸٫۳ و ۱۰٫۳ دارید. روی سایت می‌توانید متن، کد و خروجی را بخوانید و به پرسش‌ها جواب بدهید؛ برای تغییر و اجرای کد، کل بسته را بگیرید.</p>
     </main>'''
 
 
-def quiz(raw, keys):
+def quiz(raw, keys, *, exam_id=None):
+    title = 'پرسش‌های پایان درس' if not exam_id else 'آزمون فصل '+fa(exam_id.split('-')[-1])
+    note = ('برای هر پرسش یک گزینه انتخاب کنید. بعد از بررسی، پاسخ تشریحی را باز کنید.' if not exam_id else
+            'این امتیاز مستقل از سؤال‌های درس است. چهار سناریو را بدون دیدن پاسخ‌ها حل کنید. هدف: حداقل سه پاسخ درست و حل مستقل تمرین اجرایی.')
+    kind = 'chapter' if exam_id else 'lesson'
+    group = 'exam-q' if exam_id else 'q'
+    scope = exam_id or ''
     chunks = re.split(r'(?m)^\*\*[۱-۹]\.[ \t]+',raw)[1:]
     assert len(chunks) == len(keys), (len(chunks),len(keys))
     fields = []
@@ -214,10 +223,10 @@ def quiz(raw, keys):
         question = chunk.split('**\n',1)[0].strip()
         choices = re.findall(r'(?m)^- [۱۲۳۴]\) (.*)',chunk)
         assert len(choices) == 4, choices
-        rows = ''.join(f'<label><input type="radio" name="q{n}" value="{i}"><span>{fa(i)}) {MD.renderInline(value)}</span></label>' for i,value in enumerate(choices,1))
+        rows = ''.join(f'<label><input type="radio" name="{group}{n}" value="{i}"><span>{fa(i)}) {MD.renderInline(value)}</span></label>' for i,value in enumerate(choices,1))
         fields.append(f'<fieldset><legend>{fa(n)}. {MD.renderInline(question)}</legend>{rows}<div class="result" aria-live="polite"></div></fieldset>')
-    return f'''<h2>پرسش‌های پایان درس</h2><p>برای هر پرسش یک گزینه انتخاب کنید. بعد از بررسی، پاسخ تشریحی را باز کنید.</p>
-    <div class="quiz" data-keys='{json.dumps(keys)}'>{''.join(fields)}<div class="question-foot"><button type="button" class="btn main grade">بررسی پاسخ‌ها</button><button class="reset" type="button">تلاش دوباره</button><span class="score" role="status"></span></div>
+    return f'''<h2>{title}</h2><p class="assessment-note">{note}</p>
+    <div class="quiz" data-id="{scope}" data-kind="{kind}" data-keys='{json.dumps(keys)}'>{''.join(fields)}<div class="question-foot"><button type="button" class="btn main grade">بررسی پاسخ‌ها</button><button class="reset" type="button">تلاش دوباره</button><span class="score" role="status"></span></div>
     <noscript>پاسخ‌های تشریحی را پایین صفحه بخوانید.</noscript></div>'''
 
 
@@ -259,8 +268,8 @@ def reader(pages,index,folder):
     lid = lesson['id']
     headings,parts = [], []
     def heading(match):
-        anchor = f's{len(headings)+1}'
         text = match.group(1)
+        anchor = 'chapter-exam' if text.startswith('آزمون فصل ') else f's{len(headings)+1}'
         desc = re.sub(r'^[^\w\u0600-\u06ff]*','',plain(text))
         headings.append(f'<a href="#{anchor}">{H(desc)}</a>')
         return f'<h2 id="{anchor}">{text}</h2>'
@@ -271,6 +280,8 @@ def reader(pages,index,folder):
             continue
         if '## ✅ پرسش‌های پایان درس' in s:
             content = quiz(s,lesson['keys'])
+        elif '## 🎓 آزمون فصل ' in s:
+            content = quiz(s,lesson['exam'],exam_id=lesson['meta']['chapter_exam'])
         else:
             s = '\n'.join(row for row in s.split('\n') if '🏠 فهرست مسیر' not in row)
             s = s.replace(URL+'#setup', '../index.html#setup')
@@ -282,7 +293,7 @@ def reader(pages,index,folder):
         content = re.sub(r'<h2>(.*?)</h2>',heading,content)
         parts.append(f'<section class="md">{content}</section>')
     body='\n'.join(parts)
-    assert body.count('class="quiz"') == 1 and 'جمع‌بندی' in body and 'پاسخ پیشنهادی تمرین ۳' in body
+    assert body.count('class="quiz"') == 1+bool(lesson['exam']) and 'جمع‌بندی' in body and 'پاسخ پیشنهادی تمرین ۳' in body
     def direction(delta):
         idx = index+delta
         txt = 'درس پیش' if delta<0 else 'درس بعد'
@@ -294,7 +305,7 @@ def reader(pages,index,folder):
     return f'''<main id="main" class="container layout"><div class="reader">
     <div class="between micro"><a href="../index.html#lessons">فهرست درس‌ها</a><span>درس {fa(index+1)} از {fa(len(pages))}</span></div>
     <span class="meter"><span style="width:{100*(index+1)/len(pages):.2f}%"></span></span>
-    <div class="stack"><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط نوت‌بوک</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
+    <div class="stack"><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط Notebook</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
     <article>{body}</article><button class="finish" type="button" aria-pressed="false">خواندن این درس را تمام کردم</button>
     <nav class="nav" aria-label="جابه‌جایی بین درس‌ها">{direction(-1)}{direction(1)}</nav></div>
     <aside class="rail" aria-label="فهرست این درس"><h3>در این درس</h3>{''.join(headings)}<hr><a href="../index.html#lessons">همهٔ درس‌ها</a><a href="../{PDF}">برگهٔ مرور ↓</a></aside></main>'''
@@ -304,7 +315,7 @@ def make_zip(dst,pages,images):
     dst.parent.mkdir(parents=True,exist_ok=True)
     paths = [p['path'] for p in pages] + images
     paths += [ROOT/name for name in ('README.md','LICENSE','LICENSE-CODE','requirements.txt','assets/track-banner.webp',PDF)]
-    paths += [p for p in (ROOT/'lessons').glob('*.py') if p.name in ('quiz.py','playground.py')]
+    paths += [p for p in (ROOT/'lessons').glob('*.py') if p.name in ('quiz.py','playground.py','coach.py','studio.py','shell_lab.py')]
     for extra in COURSE.get('bundle',[]):
         paths.append(ROOT/extra)
     with zipfile.ZipFile(dst,'w',compression=zipfile.ZIP_DEFLATED) as archive:
@@ -377,7 +388,7 @@ def build(out):
     (out/'.nojekyll').touch()
     make_zip(out/ZIP,pages,images)
     offline_edition(out)
-    print(f'{TRACK}: {len(pages)} lessons, {len(images)} illustrations and {sum(len(p["keys"]) for p in pages)} questions')
+    print(f'{TRACK}: {len(pages)} lessons and {len(images)} graphics; chapter and lesson tests ready')
 
 
 if __name__=='__main__':

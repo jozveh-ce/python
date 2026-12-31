@@ -1,4 +1,5 @@
 """Pure CSV processing, independent of the terminal."""
+
 import csv
 
 
@@ -9,7 +10,7 @@ def summarize(stream, minimum: int = 0) -> list[tuple[str, int]]:
     reader = csv.DictReader(stream, strict=True)
     if reader.fieldnames != ["subject", "minutes"]:
         raise ValueError("ستون‌ها باید subject,minutes باشند")
-    totals = {}
+    totals: dict[str, int] = {}
     for i, row in enumerate(reader, 2):
         name = (row.get("subject") or "").strip()
         raw = (row.get("minutes") or "").strip()

@@ -1,79 +1,93 @@
 {
-  "repo": "python",
-  "number": "01",
-  "short": "پایتون",
-  "title": "پایتون از صفر تا پروژه‌های هوش مصنوعی",
-  "heading": "پایتون، از صفر<br><em>تا هوش مصنوعی</em>",
-  "intro": "از گرفتن نام و چاپ اولین پیام تا نوشتن یک برنامهٔ قابل آزمون، تحلیل دادهٔ فارسی و ارزیابی مدل. هر درس را بخوانید، خروجی را حدس بزنید و کد را تغییر دهید.",
-  "art": "تابع مربع، پنج خروجی و نمودار رشد آن‌ها",
-  "terminal": "python / learn.py",
-  "search": "مثلاً حلقه، کلاس، pandas یا مدل",
-  "modules": {
-    "01-first-steps": [
-      "از اولین خط تا تصمیم‌گیری",
-      "#68d7c4"
-    ],
-    "02-collections": [
-      "حلقه‌ها و ساختارهای داده",
-      "#72b8fa"
-    ],
-    "03-functions": [
-      "توابع و حل مسئله",
-      "#ce9df4"
-    ],
-    "04-files": [
-      "خطا، فایل و ساخت برنامه",
-      "#f1b878"
-    ],
-    "05-objects": [
-      "شیءگرایی و آزمون",
-      "#fa8d95"
-    ],
-    "06-advanced": [
-      "ابزارهای پیشرفتهٔ زبان",
-      "#70cfaa"
-    ],
-    "07-engineering": [
-      "مهندسی یک برنامهٔ واقعی",
-      "#8caeff"
-    ],
-    "08-numerics": [
-      "هوش مصنوعی ۱ · محاسبات و آرایه‌ها",
-      "#da9ce3"
-    ],
-    "09-data": [
-      "هوش مصنوعی ۲ · تحلیل داده",
-      "#e6c171"
-    ],
-    "10-models": [
-      "هوش مصنوعی ۳ · یادگیری ماشین",
-      "#78dac7"
-    ],
-    "11-applied-ai": [
-      "هوش مصنوعی ۴ · مدل تا محصول",
-      "#8fa9fe"
-    ]
-  },
-  "paper_figures": false,
-  "bundle": [
-    "requirements-ai.txt",
-    "STUDY.md",
-    "SOURCES.md",
-    "projects/digits-lab/README.md",
-    "projects/digits-lab/reference-run.json",
-    "projects/digits-lab/test_train.py",
-    "projects/digits-lab/train.py",
-    "projects/study-cli/LICENSE",
-    "projects/study-cli/README.md",
-    "projects/study-cli/example.csv",
-    "projects/study-cli/pyproject.toml",
-    "projects/study-cli/src/studylog/__init__.py",
-    "projects/study-cli/src/studylog/__main__.py",
-    "projects/study-cli/src/studylog/cli.py",
-    "projects/study-cli/src/studylog/core.py",
-    "projects/study-cli/tests/test_study.py",
-    "tools/README.md",
-    "cheatsheet/README.md",
-    "site/fonts/OFL.txt"
+ "repo": "python",
+ "number": "01",
+ "short": "Python",
+ "title": "Python از صفر تا پروژه‌های AI",
+ "heading": "Python از اولین خط<br><em>تا پروژه‌های AI</em>",
+ "intro": "با print و input شروع کنید، یک CLI قابل نصب بسازید و با NumPy، pandas، scikit-learn و PyTorch مدل‌ها را بیازمایید. هر درس یک تمرین با تصحیح خودکار دارد.",
+ "art": "نمایش یک Function و خروجی آن",
+ "terminal": "python / learn.py",
+ "search": "مثلاً Loop، کلاس، pandas یا PyTorch",
+ "modules": {
+  "01-first-steps": [
+   "از print تا if",
+   "#68d7c4"
+  ],
+  "02-collections": [
+   "Loop و Collection",
+   "#72b8fa"
+  ],
+  "03-functions": [
+   "Function و حل مسئله",
+   "#ce9df4"
+  ],
+  "04-files": [
+   "Exception، File و Module",
+   "#f1b878"
+  ],
+  "05-objects": [
+   "OOP و pytest",
+   "#fa8d95"
+  ],
+  "06-advanced": [
+   "ابزارهای پیشرفتهٔ Python",
+   "#70cfaa"
+  ],
+  "07-engineering": [
+   "Software Engineering با Python",
+   "#8caeff"
+  ],
+  "08-numerics": [
+   "AI ۱ · NumPy و Matplotlib",
+   "#da9ce3"
+  ],
+  "09-data": [
+   "AI ۲ · pandas و SciPy",
+   "#e6c171"
+  ],
+  "10-models": [
+   "AI ۳ · Machine Learning",
+   "#78dac7"
+  ],
+  "11-applied-ai": [
+   "AI ۴ · از NLP تا Model Card",
+   "#8fa9fe"
   ]
+ },
+ "paper_figures": false,
+ "bundle": [
+  "requirements-ai.txt",
+  "STUDY.md",
+  "SOURCES.md",
+  "tools/README.md",
+  "cheatsheet/README.md",
+  "site/fonts/OFL.txt",
+  "projects/digits-lab/README.md",
+  "projects/digits-lab/reference-run.json",
+  "projects/digits-lab/test_train.py",
+  "projects/digits-lab/train.py",
+  "projects/study-cli/example.csv",
+  "projects/study-cli/LICENSE",
+  "projects/study-cli/pyproject.toml",
+  "projects/study-cli/README.md",
+  "projects/study-cli/requirements-dev.txt",
+  "projects/study-cli/src/studylog/__init__.py",
+  "projects/study-cli/src/studylog/__main__.py",
+  "projects/study-cli/src/studylog/cli.py",
+  "projects/study-cli/src/studylog/core.py",
+  "projects/study-cli/tests/test_study.py"
+ ],
+ "exams": {
+  "1.4": "exam-1",
+  "2.4": "exam-2",
+  "3.4": "exam-3",
+  "4.4": "exam-4",
+  "5.4": "exam-5",
+  "6.4": "exam-6",
+  "7.4": "exam-7",
+  "8.4": "exam-8",
+  "9.4": "exam-9",
+  "10.4": "exam-10",
+  "11.4": "exam-11"
+ }
 }

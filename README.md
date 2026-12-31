@@ -1,154 +1,162 @@
+<p align="center"><img src="assets/track-banner.webp" width="100%" alt="Python از اولین خط تا پروژه‌های AI"></p>
+
 <div dir="rtl">
 
-<p align="center"><img src="assets/track-banner.webp" alt="جزوه؛ پایتون از اولین خط کد تا پروژه‌های هوش مصنوعی، ۴۴ درس فارسی" width="100%"></p>
+# Python از اولین خط تا پروژه‌های AI
 
-# پایتون از صفر تا پروژه‌های هوش مصنوعی
+**[اولین درس](https://jozveh-ce.github.io/python/01-first-steps/01-hello.html)** · [سایت و جست‌وجو](https://jozveh-ce.github.io/python/) · [بستهٔ Notebook و پروژه‌ها](https://jozveh-ce.github.io/python/downloads/python-lessons.zip) · [مطالعهٔ آفلاین](https://jozveh-ce.github.io/python/downloads/python-offline.zip) · [برگهٔ مرور PDF](cheatsheet/python-cheatsheet-fa.pdf)
 
-**[شروع از اولین درس ↗](https://jozveh-ce.github.io/python/01-first-steps/01-hello.html)** · [فهرست تعاملی دوره](https://jozveh-ce.github.io/python/) · [دانلود کل نوت‌بوک‌ها و پروژه‌ها](https://jozveh-ce.github.io/python/downloads/python-lessons.zip) · [مطالعهٔ آفلاین با مرورگر](https://jozveh-ce.github.io/python/downloads/python-offline.zip) · [برگهٔ چاپی A3](cheatsheet/python-cheatsheet-fa.pdf)
+اولین `print` و `input` را امتحان کنید. بعد به سراغ Function، OOP، Debugging و ساخت CLI بروید. چهار فصل پایانی به NumPy، pandas، Matplotlib، SciPy، scikit-learn و آشنایی عملی با PyTorch اختصاص دارند.
 
-اگر تا امروز کد ننوشته‌اید، با یک پیام خوشامد و دریافت نام شروع کنید. در ادامه، دفتر هزینه بسازید، کتابخانهٔ کوچکی را آزمون کنید و ابزاری نصب‌شدنی برای گزارش زمان مطالعه تحویل بدهید. در چهار فصل آخر، از دادهٔ فارسی نامرتب به آموزش و ارزیابی مدل می‌رسید. **Git پیش‌نیاز شروع نیست.**
+**۴۴ درس · ۱۱ آزمون فصل · ۲۶۴ سؤال · ۱۷۶ تمرین** · مسیر ۰۱ از [جزوه · مهندسی کامپیوتر به فارسی](https://github.com/jozveh-ce) · [همهٔ مسیرها](https://github.com/jozveh-ce/roadmap)
 
-مسیر ۰۱ از [جزوه، مهندسی کامپیوتر به فارسی](https://github.com/jozveh-ce) · [نقشهٔ همهٔ مسیرها](https://github.com/jozveh-ce/roadmap) · [مسیر ۰۰: گیت و گیت‌هاب](https://jozveh-ce.github.io/git-github/)
+## از کدام نسخه استفاده کنم؟
 
-|آنچه دریافت می‌کنید|محتوا|
-|---|---|
-|۲۸ درس عمومی|از اولین متغیر و شرط تا شیءگرایی، تست، SQLite، هم‌زمانی و بسته‌سازی|
-|۱۶ درس داده و هوش مصنوعی|NumPy، Matplotlib، pandas، SciPy، scikit-learn، تحلیل متن فارسی و مبانی شبکهٔ عصبی|
-|تمرین و خودآزمایی|۲۲۰ پرسش چهارگزینه‌ای با تصحیح و توضیح، ۱۳۲ تمرین سه‌سطحی با پاسخ تاشو|
-|تصویر و کد|۱۵۸ مثال اجرایی در ۴۴ نوت‌بوک، ۱۳۴ بنر و کارت و نقشهٔ اختصاصی، به‌علاوهٔ ۹ نمودار خروجی مثال‌ها|
-|مطالعهٔ خودآموز|حدود ۴۴ ساعت مطالعهٔ پیشنهادی، [برنامهٔ ۱۱ هفته‌ای و معیارهای عبور](STUDY.md)، واژه‌نامه و جمع‌بندی در هر درس|
+- **بدون نصب:** [سایت دوره](https://jozveh-ce.github.io/python/)، با تم تیره، جست‌وجو، ادامه از آخرین درس، تصویر قابل بزرگ‌نمایی و تصحیح مستقل Quiz درس و آزمون فصل. برای خواندن آفلاین بستهٔ مرورگر را کامل استخراج کنید و `index.html` را باز کنید.
+- **برای اجرا:** [بستهٔ کامل](https://jozveh-ce.github.io/python/downloads/python-lessons.zip) را بگیرید، همهٔ پوشه‌ها را با هم نگه دارید و [راهنمای نصب و مطالعه](STUDY.md) را بخوانید. دانلود یک Notebook به‌تنهایی برای تصویرها و ماژول مشترک کافی نیست.
+- **در هر درس:** خروجی را پیش‌بینی کنید، مثال را تغییر دهید، Quiz را پاسخ دهید و سه تمرین با راه‌حل تاشو را حل کنید. در تمرین چهارم، بدنهٔ `solve` را در Jupyter کامل کنید. نتیجه همان‌جا با چند Test کنترل می‌شود. Testهای آموزشی جای Code Review را نمی‌گیرند.
+- **پایان هر فصل:** در آخرین درس فصل چهار سناریوی تازه برای پیش‌بینی خروجی، Debugging و تصمیم عملی وجود دارد. امتیاز این بخش مستقل است. هدف پیشنهادی، سه پاسخ درست از چهار و اجرای موفق تمرین کدنویسی است.
 
-## کدام نسخه به کار من می‌آید؟
+اصطلاحات فنی به زبان اصلی آمده‌اند؛ نقش هر اصطلاح در مثال به فارسی توضیح داده می‌شود. برای تغییر تم در JupyterLab، از Settings → Theme استفاده کنید. رنگ GitHub از تنظیمات حساب و مرورگر می‌آید.
 
-- **فقط مطالعه و آزمون روی گوشی یا رایانه:** [وبگاه دوره](https://jozveh-ce.github.io/python/). پیش‌فرض تیره است، با امکان تغییر زمینه، جست‌وجو، بزرگ‌نمایی نمودار، کپی کد و علامت‌زدن درس‌های خوانده‌شده. برای خواندن نیازی به ورود به GitHub ندارید.
-- **مطالعهٔ آفلاین:** [نسخهٔ وب فشرده](https://jozveh-ce.github.io/python/downloads/python-offline.zip) را کامل استخراج کنید و صفحهٔ `index.html` را با مرورگر باز کنید. نمونه‌های تعاملی سایت ابزار آموزشی‌اند، نه مفسر کامل پایتون.
-- **اجرای واقعی کد و نوشتن تمرین:** [بستهٔ نوت‌بوک‌ها](https://jozveh-ce.github.io/python/downloads/python-lessons.zip) را بگیرید و ساختار پوشه‌ها را حفظ کنید. [راهنمای نصب ویندوز، لینوکس و مک](STUDY.md) و [روش اجرای گام‌به‌گام](https://jozveh-ce.github.io/python/#setup). پایتون ۳٫۱۲ یا ۳٫۱۳ و JupyterLab پیشنهاد می‌شود. پس از نصب وابستگی‌ها، حساب ابری، GPU یا دریافت داده از شبکه لازم نیست.
+## مسیرهای پیشنهادی
 
-## نقشهٔ دوره
+- **از صفر:** فصل‌های ۱ تا ۷ به ترتیب. برای ورودی واقعی در درس اول مقدار `interactive` را `True` کنید و بعد از آزمایش برای Run All به `False` برگردانید.
+- **داده و AI:** اگر Function، File، Exception و Class را بلدید، [از NumPy شروع کنید](https://jozveh-ce.github.io/python/08-numerics/01-arrays.html). در فصل ۱۰ از GroupKFold و TimeSeriesSplit تا Decision Tree و Random Forest را آزمایش می‌کنید. فصل ۱۱ NLP فارسی، PCA، Clustering، یک Neural Network از صفر، PyTorch روی CPU و ارزیابی مدل ارقام را دارد. این بخش جایگزین دورهٔ تخصصی Deep Learning نیست.
+- **پروژه‌ها:** [دفتر خرج](https://jozveh-ce.github.io/python/04-files/04-budget.html) · [مطالعه با CLI و CI](projects/study-cli/) · [پروژهٔ نهایی و Rubric](projects/digits-lab/). در پروژهٔ ارقام دادهٔ استاندارد digits استفاده می‌شود، نه دست‌خط فارسی.
+- **کارگاه تکمیلی:** Binary I/O، Bitwise Operators، Custom Exception، Generator سفارشی، ABC، یک API واقعی روی Loopback، Multiprocessing، Ruff و mypy. تمرین PyTorch وابستگی جداگانه دارد. بخش‌های عادی به GPU یا حساب Cloud نیاز ندارند.
 
-<p align="center"><img src="lessons/11-applied-ai/images/04-ai-project-map.webp" alt="۷ فصل برنامه‌نویسی و ۴ فصل داده و هوش مصنوعی، به همراه راهنمای پایان هر فصل" width="100%"></p>
+<p align="center"><img src="lessons/11-applied-ai/images/04-ai-project-map.webp" alt="نقشهٔ ۱۱ فصل Python" width="100%"></p>
 
-عنوان درس، نسخهٔ وب را باز می‌کند. از ستون نوت‌بوک می‌توانید فایل اصلی تألیفی را در مخزن ببینید. اگر نمایشگر GitHub باز نشد، از وبگاه یا نسخهٔ آفلاین بخوانید.
+### فصل ۱ · از print تا if
 
-### ۱ · از اولین خط تا تصمیم‌گیری
-
-|درس|عنوان|زمان|نوت‌بوک|
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۱٫۱|[اولین برنامه؛ چاپ و دریافت ورودی](https://jozveh-ce.github.io/python/01-first-steps/01-hello.html)|۴۵ دقیقه|[جوپیتر](lessons/01-first-steps/01-hello.ipynb)|
-|۱٫۲|[متغیر، نوع و حساب با عددها](https://jozveh-ce.github.io/python/01-first-steps/02-numbers.html)|۵۰ دقیقه|[جوپیتر](lessons/01-first-steps/02-numbers.ipynb)|
-|۱٫۳|[رشته‌ها، برش و متن فارسی](https://jozveh-ce.github.io/python/01-first-steps/03-strings.html)|۵۰ دقیقه|[جوپیتر](lessons/01-first-steps/03-strings.ipynb)|
-|۱٫۴|[مقایسه و تصمیم با شرط‌ها](https://jozveh-ce.github.io/python/01-first-steps/04-decisions.html)|۵۰ دقیقه|[جوپیتر](lessons/01-first-steps/04-decisions.ipynb)|
+|۱٫۱|[اولین برنامه با print و input](https://jozveh-ce.github.io/python/01-first-steps/01-hello.html)|۴۵ دقیقه|[Notebook](lessons/01-first-steps/01-hello.ipynb)|
+|۱٫۲|[Variable، Data Type و Operator](https://jozveh-ce.github.io/python/01-first-steps/02-numbers.html)|۵۰ دقیقه|[Notebook](lessons/01-first-steps/02-numbers.ipynb)|
+|۱٫۳|[String، Slice و متن فارسی](https://jozveh-ce.github.io/python/01-first-steps/03-strings.html)|۵۰ دقیقه|[Notebook](lessons/01-first-steps/03-strings.ipynb)|
+|۱٫۴|[شرط‌ها با if، elif، else و match](https://jozveh-ce.github.io/python/01-first-steps/04-decisions.html)|۵۰ دقیقه|[Notebook](lessons/01-first-steps/04-decisions.ipynb)|
 
-### ۲ · حلقه‌ها و ساختارهای داده
+**[آزمون فصل ۱ · ۴ سناریو](https://jozveh-ce.github.io/python/01-first-steps/04-decisions.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۲ · Loop و Collection
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۲٫۱|[حلقهٔ for و ردگیری گام‌به‌گام](https://jozveh-ce.github.io/python/02-collections/01-for.html)|۵۰ دقیقه|[جوپیتر](lessons/02-collections/01-for.ipynb)|
-|۲٫۲|[حلقهٔ while و کنترل ورودی](https://jozveh-ce.github.io/python/02-collections/02-while.html)|۵۰ دقیقه|[جوپیتر](lessons/02-collections/02-while.ipynb)|
-|۲٫۳|[فهرست، تاپل و مسئلهٔ کپی](https://jozveh-ce.github.io/python/02-collections/03-lists.html)|۵۵ دقیقه|[جوپیتر](lessons/02-collections/03-lists.ipynb)|
-|۲٫۴|[فرهنگ‌لغت و مجموعه؛ شمارش واژه‌ها](https://jozveh-ce.github.io/python/02-collections/04-mappings.html)|۵۵ دقیقه|[جوپیتر](lessons/02-collections/04-mappings.ipynb)|
+|۲٫۱|[پیمایش با for، range و enumerate](https://jozveh-ce.github.io/python/02-collections/01-for.html)|۵۰ دقیقه|[Notebook](lessons/02-collections/01-for.ipynb)|
+|۲٫۲|[while، break و continue](https://jozveh-ce.github.io/python/02-collections/02-while.html)|۵۰ دقیقه|[Notebook](lessons/02-collections/02-while.ipynb)|
+|۲٫۳|[List، Tuple و تفاوت Copyها](https://jozveh-ce.github.io/python/02-collections/03-lists.html)|۵۵ دقیقه|[Notebook](lessons/02-collections/03-lists.ipynb)|
+|۲٫۴|[Dictionary و Set؛ شمارش واژه‌ها](https://jozveh-ce.github.io/python/02-collections/04-mappings.html)|۵۵ دقیقه|[Notebook](lessons/02-collections/04-mappings.ipynb)|
 
-### ۳ · توابع و حل مسئله
+**[آزمون فصل ۲ · ۴ سناریو](https://jozveh-ce.github.io/python/02-collections/04-mappings.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۳ · Function و حل مسئله
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۳٫۱|[تابع، پارامتر و مقدار بازگشتی](https://jozveh-ce.github.io/python/03-functions/01-functions.html)|۵۵ دقیقه|[جوپیتر](lessons/03-functions/01-functions.ipynb)|
-|۳٫۲|[دامنهٔ نام‌ها و طراحی ورودی تابع](https://jozveh-ce.github.io/python/03-functions/02-scope.html)|۵۵ دقیقه|[جوپیتر](lessons/03-functions/02-scope.ipynb)|
-|۳٫۳|[تبدیل، مرتب‌سازی و جفت کردن داده](https://jozveh-ce.github.io/python/03-functions/03-transform.html)|۵۵ دقیقه|[جوپیتر](lessons/03-functions/03-transform.ipynb)|
-|۳٫۴|[جست‌وجو، بازگشت و هزینهٔ الگوریتم](https://jozveh-ce.github.io/python/03-functions/04-algorithms.html)|۶۵ دقیقه|[جوپیتر](lessons/03-functions/04-algorithms.ipynb)|
+|۳٫۱|[Function، Parameter و return](https://jozveh-ce.github.io/python/03-functions/01-functions.html)|۵۵ دقیقه|[Notebook](lessons/03-functions/01-functions.ipynb)|
+|۳٫۲|[Scope و طراحی ورودی Function](https://jozveh-ce.github.io/python/03-functions/02-scope.html)|۵۵ دقیقه|[Notebook](lessons/03-functions/02-scope.ipynb)|
+|۳٫۳|[Comprehension، Sorting، zip و map](https://jozveh-ce.github.io/python/03-functions/03-transform.html)|۵۵ دقیقه|[Notebook](lessons/03-functions/03-transform.ipynb)|
+|۳٫۴|[Binary Search، Recursion و Complexity](https://jozveh-ce.github.io/python/03-functions/04-algorithms.html)|۶۵ دقیقه|[Notebook](lessons/03-functions/04-algorithms.ipynb)|
 
-### ۴ · خطا، فایل و ساخت برنامه
+**[آزمون فصل ۳ · ۴ سناریو](https://jozveh-ce.github.io/python/03-functions/04-algorithms.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۴ · Exception، File و Module
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۴٫۱|[خواندن خطا، اعتبارسنجی و استثنا](https://jozveh-ce.github.io/python/04-files/01-exceptions.html)|۵۰ دقیقه|[جوپیتر](lessons/04-files/01-exceptions.ipynb)|
-|۴٫۲|[مسیر، فایل، CSV و JSON](https://jozveh-ce.github.io/python/04-files/02-files.html)|۶۰ دقیقه|[جوپیتر](lessons/04-files/02-files.ipynb)|
-|۴٫۳|[ماژول، بسته و محیط مجازی](https://jozveh-ce.github.io/python/04-files/03-modules.html)|۵۵ دقیقه|[جوپیتر](lessons/04-files/03-modules.ipynb)|
-|۴٫۴|[پروژهٔ اول؛ دفتر خرج دانشجویی](https://jozveh-ce.github.io/python/04-files/04-budget.html)|۷۵ دقیقه|[جوپیتر](lessons/04-files/04-budget.ipynb)|
+|۴٫۱|[Traceback، Debugging و Exception](https://jozveh-ce.github.io/python/04-files/01-exceptions.html)|۵۰ دقیقه|[Notebook](lessons/04-files/01-exceptions.ipynb)|
+|۴٫۲|[Path، File، CSV و JSON](https://jozveh-ce.github.io/python/04-files/02-files.html)|۶۰ دقیقه|[Notebook](lessons/04-files/02-files.ipynb)|
+|۴٫۳|[Module، Package و Virtual Environment](https://jozveh-ce.github.io/python/04-files/03-modules.html)|۵۵ دقیقه|[Notebook](lessons/04-files/03-modules.ipynb)|
+|۴٫۴|[پروژهٔ اول؛ دفتر خرج دانشجویی](https://jozveh-ce.github.io/python/04-files/04-budget.html)|۷۵ دقیقه|[Notebook](lessons/04-files/04-budget.ipynb)|
 
-### ۵ · شیءگرایی و آزمون
+**[آزمون فصل ۴ · ۴ سناریو](https://jozveh-ce.github.io/python/04-files/04-budget.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۵ · OOP و pytest
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۵٫۱|[کلاس، نمونه و وضعیت یک شیء](https://jozveh-ce.github.io/python/05-objects/01-classes.html)|۵۵ دقیقه|[جوپیتر](lessons/05-objects/01-classes.ipynb)|
-|۵٫۲|[ترکیب، ارث‌بری و چندریختی](https://jozveh-ce.github.io/python/05-objects/02-composition.html)|۶۰ دقیقه|[جوپیتر](lessons/05-objects/02-composition.ipynb)|
-|۵٫۳|[کلاس داده‌ای و قراردادهای پایتون](https://jozveh-ce.github.io/python/05-objects/03-dataclasses.html)|۶۰ دقیقه|[جوپیتر](lessons/05-objects/03-dataclasses.ipynb)|
-|۵٫۴|[آزمون خودکار و رفع اشکال با pytest](https://jozveh-ce.github.io/python/05-objects/04-testing.html)|۶۰ دقیقه|[جوپیتر](lessons/05-objects/04-testing.ipynb)|
+|۵٫۱|[Class، Instance و Method](https://jozveh-ce.github.io/python/05-objects/01-classes.html)|۵۵ دقیقه|[Notebook](lessons/05-objects/01-classes.ipynb)|
+|۵٫۲|[Composition، Inheritance و Polymorphism](https://jozveh-ce.github.io/python/05-objects/02-composition.html)|۶۰ دقیقه|[Notebook](lessons/05-objects/02-composition.ipynb)|
+|۵٫۳|[Dataclass، Type Hint و Protocol](https://jozveh-ce.github.io/python/05-objects/03-dataclasses.html)|۶۰ دقیقه|[Notebook](lessons/05-objects/03-dataclasses.ipynb)|
+|۵٫۴|[آزمون خودکار با pytest](https://jozveh-ce.github.io/python/05-objects/04-testing.html)|۶۰ دقیقه|[Notebook](lessons/05-objects/04-testing.ipynb)|
 
-### ۶ · ابزارهای پیشرفتهٔ زبان
+**[آزمون فصل ۵ · ۴ سناریو](https://jozveh-ce.github.io/python/05-objects/04-testing.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۶ · ابزارهای پیشرفتهٔ Python
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۶٫۱|[تکرارگر، مولد و پردازش جریانی](https://jozveh-ce.github.io/python/06-advanced/01-streams.html)|۵۵ دقیقه|[جوپیتر](lessons/06-advanced/01-streams.ipynb)|
-|۶٫۲|[بستار، دکوراتور و مدیریت منابع](https://jozveh-ce.github.io/python/06-advanced/02-decorators.html)|۶۵ دقیقه|[جوپیتر](lessons/06-advanced/02-decorators.ipynb)|
-|۶٫۳|[جست‌وجوی الگو و زمان در گزارش‌ها](https://jozveh-ce.github.io/python/06-advanced/03-text-time.html)|۵۵ دقیقه|[جوپیتر](lessons/06-advanced/03-text-time.ipynb)|
-|۶٫۴|[خواندن پاسخ API و قرارداد داده](https://jozveh-ce.github.io/python/06-advanced/04-services.html)|۶۰ دقیقه|[جوپیتر](lessons/06-advanced/04-services.ipynb)|
+|۶٫۱|[Iterator، Generator و پردازش Stream](https://jozveh-ce.github.io/python/06-advanced/01-streams.html)|۵۵ دقیقه|[Notebook](lessons/06-advanced/01-streams.ipynb)|
+|۶٫۲|[Closure، Decorator و Context Manager](https://jozveh-ce.github.io/python/06-advanced/02-decorators.html)|۶۵ دقیقه|[Notebook](lessons/06-advanced/02-decorators.ipynb)|
+|۶٫۳|[Regex، datetime و Counter](https://jozveh-ce.github.io/python/06-advanced/03-text-time.html)|۵۵ دقیقه|[Notebook](lessons/06-advanced/03-text-time.ipynb)|
+|۶٫۴|[HTTP، API و Mock](https://jozveh-ce.github.io/python/06-advanced/04-services.html)|۶۰ دقیقه|[Notebook](lessons/06-advanced/04-services.ipynb)|
 
-### ۷ · مهندسی یک برنامهٔ واقعی
+**[آزمون فصل ۶ · ۴ سناریو](https://jozveh-ce.github.io/python/06-advanced/04-services.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۷ · Software Engineering با Python
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۷٫۱|[ذخیره و پرس‌وجو با SQLite](https://jozveh-ce.github.io/python/07-engineering/01-database.html)|۶۰ دقیقه|[جوپیتر](lessons/07-engineering/01-database.ipynb)|
-|۷٫۲|[هم‌زمانی؛ رشته‌ها و async](https://jozveh-ce.github.io/python/07-engineering/02-concurrency.html)|۶۵ دقیقه|[جوپیتر](lessons/07-engineering/02-concurrency.ipynb)|
-|۷٫۳|[کیفیت، ثبت رویداد و کارایی](https://jozveh-ce.github.io/python/07-engineering/03-tooling.html)|۶۵ دقیقه|[جوپیتر](lessons/07-engineering/03-tooling.ipynb)|
-|۷٫۴|[پروژهٔ عمومی؛ ساخت ابزار خط فرمان](https://jozveh-ce.github.io/python/07-engineering/04-cli.html)|۷۵ دقیقه|[جوپیتر](lessons/07-engineering/04-cli.ipynb)|
+|۷٫۱|[SQL و Transaction با SQLite](https://jozveh-ce.github.io/python/07-engineering/01-database.html)|۶۰ دقیقه|[Notebook](lessons/07-engineering/01-database.ipynb)|
+|۷٫۲|[Thread، asyncio و Multiprocessing](https://jozveh-ce.github.io/python/07-engineering/02-concurrency.html)|۶۵ دقیقه|[Notebook](lessons/07-engineering/02-concurrency.ipynb)|
+|۷٫۳|[Logging، Profiling و کیفیت کد](https://jozveh-ce.github.io/python/07-engineering/03-tooling.html)|۶۵ دقیقه|[Notebook](lessons/07-engineering/03-tooling.ipynb)|
+|۷٫۴|[پروژهٔ CLI؛ ساخت و نصب یک ابزار](https://jozveh-ce.github.io/python/07-engineering/04-cli.html)|۷۵ دقیقه|[Notebook](lessons/07-engineering/04-cli.ipynb)|
 
-### ۸ · هوش مصنوعی ۱ · محاسبات و آرایه‌ها
+**[آزمون فصل ۷ · ۴ سناریو](https://jozveh-ce.github.io/python/07-engineering/04-cli.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۸ · AI ۱ · NumPy و Matplotlib
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۸٫۱|[آرایه‌های NumPy؛ شکل، نوع و محور](https://jozveh-ce.github.io/python/08-numerics/01-arrays.html)|۵۵ دقیقه|[جوپیتر](lessons/08-numerics/01-arrays.ipynb)|
-|۸٫۲|[برداری‌سازی و پخش در NumPy](https://jozveh-ce.github.io/python/08-numerics/02-vectorization.html)|۶۰ دقیقه|[جوپیتر](lessons/08-numerics/02-vectorization.ipynb)|
-|۸٫۳|[جبر خطی و یادگیری با گرادیان](https://jozveh-ce.github.io/python/08-numerics/03-gradient.html)|۷۰ دقیقه|[جوپیتر](lessons/08-numerics/03-gradient.ipynb)|
-|۸٫۴|[روایت داده با Matplotlib](https://jozveh-ce.github.io/python/08-numerics/04-visualization.html)|۶۰ دقیقه|[جوپیتر](lessons/08-numerics/04-visualization.ipynb)|
+|۸٫۱|[NumPy؛ Array، Shape، dtype و Axis](https://jozveh-ce.github.io/python/08-numerics/01-arrays.html)|۵۵ دقیقه|[Notebook](lessons/08-numerics/01-arrays.ipynb)|
+|۸٫۲|[Vectorization و Broadcasting](https://jozveh-ce.github.io/python/08-numerics/02-vectorization.html)|۶۰ دقیقه|[Notebook](lessons/08-numerics/02-vectorization.ipynb)|
+|۸٫۳|[Linear Algebra و Gradient Descent](https://jozveh-ce.github.io/python/08-numerics/03-gradient.html)|۷۰ دقیقه|[Notebook](lessons/08-numerics/03-gradient.ipynb)|
+|۸٫۴|[تحلیل بصری با Matplotlib](https://jozveh-ce.github.io/python/08-numerics/04-visualization.html)|۶۰ دقیقه|[Notebook](lessons/08-numerics/04-visualization.ipynb)|
 
-### ۹ · هوش مصنوعی ۲ · تحلیل داده
+**[آزمون فصل ۸ · ۴ سناریو](https://jozveh-ce.github.io/python/08-numerics/04-visualization.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۹ · AI ۲ · pandas و SciPy
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۹٫۱|[ورود داده و انتخاب در pandas](https://jozveh-ce.github.io/python/09-data/01-dataframes.html)|۵۵ دقیقه|[جوپیتر](lessons/09-data/01-dataframes.ipynb)|
-|۹٫۲|[تمیزکاری و دادهٔ گمشده](https://jozveh-ce.github.io/python/09-data/02-cleaning.html)|۶۵ دقیقه|[جوپیتر](lessons/09-data/02-cleaning.ipynb)|
-|۹٫۳|[گروه‌بندی، اتصال و جدول محوری](https://jozveh-ce.github.io/python/09-data/03-joins.html)|۶۰ دقیقه|[جوپیتر](lessons/09-data/03-joins.ipynb)|
-|۹٫۴|[زمان، تحلیل اکتشافی و عدم قطعیت](https://jozveh-ce.github.io/python/09-data/04-timeseries.html)|۶۵ دقیقه|[جوپیتر](lessons/09-data/04-timeseries.ipynb)|
+|۹٫۱|[pandas؛ DataFrame، loc و iloc](https://jozveh-ce.github.io/python/09-data/01-dataframes.html)|۵۵ دقیقه|[Notebook](lessons/09-data/01-dataframes.ipynb)|
+|۹٫۲|[Data Cleaning و Missing Value](https://jozveh-ce.github.io/python/09-data/02-cleaning.html)|۶۵ دقیقه|[Notebook](lessons/09-data/02-cleaning.ipynb)|
+|۹٫۳|[GroupBy، Join و Pivot Table](https://jozveh-ce.github.io/python/09-data/03-joins.html)|۶۰ دقیقه|[Notebook](lessons/09-data/03-joins.ipynb)|
+|۹٫۴|[Time Series، EDA و Bootstrap](https://jozveh-ce.github.io/python/09-data/04-timeseries.html)|۶۵ دقیقه|[Notebook](lessons/09-data/04-timeseries.ipynb)|
 
-### ۱۰ · هوش مصنوعی ۳ · یادگیری ماشین
+**[آزمون فصل ۹ · ۴ سناریو](https://jozveh-ce.github.io/python/09-data/04-timeseries.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۱۰ · AI ۳ · Machine Learning
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۱۰٫۱|[اولین مدل با scikit-learn](https://jozveh-ce.github.io/python/10-models/01-first-model.html)|۶۰ دقیقه|[جوپیتر](lessons/10-models/01-first-model.ipynb)|
-|۱۰٫۲|[خط لوله، پیش‌پردازش و اعتبارسنجی](https://jozveh-ce.github.io/python/10-models/02-pipelines.html)|۷۰ دقیقه|[جوپیتر](lessons/10-models/02-pipelines.ipynb)|
-|۱۰٫۳|[طبقه‌بندی و انتخاب آستانه](https://jozveh-ce.github.io/python/10-models/03-classification.html)|۶۵ دقیقه|[جوپیتر](lessons/10-models/03-classification.ipynb)|
-|۱۰٫۴|[رگرسیون و تحلیل خطای پیش‌بینی](https://jozveh-ce.github.io/python/10-models/04-regression.html)|۶۵ دقیقه|[جوپیتر](lessons/10-models/04-regression.ipynb)|
+|۱۰٫۱|[اولین مدل با scikit-learn](https://jozveh-ce.github.io/python/10-models/01-first-model.html)|۶۰ دقیقه|[Notebook](lessons/10-models/01-first-model.ipynb)|
+|۱۰٫۲|[Pipeline و Cross-Validation](https://jozveh-ce.github.io/python/10-models/02-pipelines.html)|۷۰ دقیقه|[Notebook](lessons/10-models/02-pipelines.ipynb)|
+|۱۰٫۳|[Classification و انتخاب Threshold](https://jozveh-ce.github.io/python/10-models/03-classification.html)|۶۵ دقیقه|[Notebook](lessons/10-models/03-classification.ipynb)|
+|۱۰٫۴|[Regression و تحلیل خطا](https://jozveh-ce.github.io/python/10-models/04-regression.html)|۶۵ دقیقه|[Notebook](lessons/10-models/04-regression.ipynb)|
 
-### ۱۱ · هوش مصنوعی ۴ · مدل تا محصول
+**[آزمون فصل ۱۰ · ۴ سناریو](https://jozveh-ce.github.io/python/10-models/04-regression.html#chapter-exam)**
 
-|درس|عنوان|زمان|نوت‌بوک|
+### فصل ۱۱ · AI ۴ · از NLP تا Model Card
+
+|درس|مطالعه|زمان پایه|اجرای محلی|
 |---|---|---|---|
-|۱۱٫۱|[مدل متنی فارسی و ماتریس تنک](https://jozveh-ce.github.io/python/11-applied-ai/01-persian-nlp.html)|۶۵ دقیقه|[جوپیتر](lessons/11-applied-ai/01-persian-nlp.ipynb)|
-|۱۱٫۲|[کاهش بُعد و خوشه‌بندی](https://jozveh-ce.github.io/python/11-applied-ai/02-clusters.html)|۶۵ دقیقه|[جوپیتر](lessons/11-applied-ai/02-clusters.ipynb)|
-|۱۱٫۳|[درون یک شبکهٔ عصبی کوچک](https://jozveh-ce.github.io/python/11-applied-ai/03-neural.html)|۷۵ دقیقه|[جوپیتر](lessons/11-applied-ai/03-neural.ipynb)|
-|۱۱٫۴|[پروژهٔ نهایی؛ از دادهٔ خام تا ارزیابی](https://jozveh-ce.github.io/python/11-applied-ai/04-ai-project.html)|۷۵ دقیقه|[جوپیتر](lessons/11-applied-ai/04-ai-project.ipynb)|
+|۱۱٫۱|[NLP فارسی، TF-IDF و Sparse Matrix](https://jozveh-ce.github.io/python/11-applied-ai/01-persian-nlp.html)|۶۵ دقیقه|[Notebook](lessons/11-applied-ai/01-persian-nlp.ipynb)|
+|۱۱٫۲|[PCA و Clustering](https://jozveh-ce.github.io/python/11-applied-ai/02-clusters.html)|۶۵ دقیقه|[Notebook](lessons/11-applied-ai/02-clusters.ipynb)|
+|۱۱٫۳|[Neural Network، Backprop و PyTorch](https://jozveh-ce.github.io/python/11-applied-ai/03-neural.html)|۷۵ دقیقه|[Notebook](lessons/11-applied-ai/03-neural.ipynb)|
+|۱۱٫۴|[پروژهٔ نهایی؛ از داده تا Model Card](https://jozveh-ce.github.io/python/11-applied-ai/04-ai-project.html)|۷۵ دقیقه|[Notebook](lessons/11-applied-ai/04-ai-project.ipynb)|
 
-## پروژه‌هایی برای ساختن
+**[آزمون فصل ۱۱ · ۴ سناریو](https://jozveh-ce.github.io/python/11-applied-ai/04-ai-project.html#chapter-exam)**
 
-۱. **[دفتر خرج دانشجویی](https://jozveh-ce.github.io/python/04-files/04-budget.html)**: اعتبارسنجی عدد فارسی، تفکیک سطرهای نامعتبر و تطبیق مبلغ با رسیدها.
+## منابع، کنترل کیفیت و مشارکت
 
-۲. **[گزارش‌ساز خط فرمان](projects/study-cli/)**: از دادهٔ CSV تا ابزار نصب‌شدنی، خروجی JSON، آزمون و تحویل.
+[راهنمای منابع و اعتباردهی](SOURCES.md) · [راهنمای مطالعه و تمرین](STUDY.md) · [برگهٔ چاپی](cheatsheet/python-cheatsheet-fa.pdf) · [وضعیت CI](https://github.com/jozveh-ce/python/actions/workflows/verify.yml)
 
-۳. **[آزمایش تشخیص رقم](projects/digits-lab/)**: اجرای مستقل پروژهٔ فصل آخر، مقایسه با روش پایه، تحلیل خطا و کارت مدل. نتیجه روی مجموعهٔ آموزشی موجود است، نه تضمین عملکرد روی ارقام فارسی یا عکس دوربین.
+<p align="center"><img src="lessons/11-applied-ai/images/04-ai-project-sheet.webp" alt="برگهٔ مرور Python" width="100%"></p>
 
-## راهنمای مرور
+یک Workflow نسخهٔ مرورگر را از خروجی ذخیره‌شده می‌سازد؛ Workflow جدا روی شاخهٔ اصلیِ بازبینی‌شده، Notebookها و پاسخ‌های نمونه را در Kernel مستقل آزمایش می‌کند. فقط کدی را اجرا کنید که قبلاً بررسی کرده‌اید. [راهنمای نگهداری](tools/README.md) · [گزارش اشکال](https://github.com/jozveh-ce/python/issues) · [گفت‌وگو](https://github.com/jozveh-ce/python/discussions)
 
-<p align="center"><a href="cheatsheet/python-cheatsheet-fa.pdf"><img src="lessons/11-applied-ai/images/04-ai-project-sheet.webp" alt="برگهٔ مرور متغیرها، حلقه، تابع، داده، پروژه و یادگیری ماشین" width="100%"></a></p>
-
-[نسخهٔ چاپ A3، یک صفحه](cheatsheet/python-cheatsheet-fa.pdf) · [درس‌ها و کد](lessons/) · [شیوهٔ مطالعه](STUDY.md) · [کتاب‌ها و مستندات هر درس](SOURCES.md)
-
-## منابع، مشارکت و مجوز
-
-ترتیب یادگیری با استفاده از **Python Crash Course، ویرایش سوم، Eric Matthes**، **Think Python، ویرایش سوم، Allen B. Downey** و مستندات رسمی پایتون و کتابخانه‌ها طراحی شده است. مثال‌ها تألیفی‌اند. کتاب تجاری در این مخزن بازنشر نشده است. [راهنمای دقیق منابع و داده‌ها](SOURCES.md).
-
-متن و تصویرهای تألیفی تحت [CC BY-SA 4.0](LICENSE) و کدهای آموزشی تحت [MIT](LICENSE-CODE) هستند. مجوز فونت و داده‌های دیگران مستقل است. این نسخه با کمک هوش مصنوعی تولید و با اجرای کد و کنترل خودکار ساختار بررسی شده است؛ بازبینی آموزشی انسانی هنوز ثبت نشده است.
-
-برای اصلاح درس، شمارهٔ درس و نمونهٔ بازتولید خطا را در [Issues](https://github.com/jozveh-ce/python/issues) یا سؤال خود را در [Discussions](https://github.com/jozveh-ce/python/discussions) بگذارید. [راهنمای مشارکت](https://github.com/jozveh-ce/.github/blob/main/CONTRIBUTING.md). منبع سایت همین نوت‌بوک‌هاست؛ سازنده فقط خروجی ذخیره‌شده را می‌خواند و هنگام انتشار، کد درس را اجرا نمی‌کند. [راهنمای نگهداری](tools/README.md).
+متن و تصویر تألیفی تحت [CC BY-SA 4.0](LICENSE) و کد آموزشی تحت [MIT](LICENSE-CODE) منتشر می‌شوند. داده‌ها، ابزارها و فونت‌ها مجوز مستقل خود را دارند. محتوای اولیه با کمک AI تهیه شده است. اجرای خودکار، بازبینی مستقل انسانی را جایگزین نمی‌کند.
 
 </div>

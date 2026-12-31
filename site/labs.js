@@ -5,10 +5,10 @@
   const demos = {
     '1.1': [3, 'ورودی را عوض کنید', greeting],
     '1.4': [2, 'کدام شرط برنده می‌شود؟', branches],
-    '2.1': [2, 'اجرای قدم‌به‌قدم حلقه', iteration],
-    '8.1': [2, 'جمع روی کدام محور؟', axes],
+    '2.1': [2, 'اجرای گام‌به‌گام for', iteration],
+    '8.1': [2, 'جمع روی کدام Axis؟', axes],
     '8.3': [2, 'خط را به چهار نقطه نزدیک کنید', fit],
-    '10.3': [1, 'آستانه و هزینهٔ ۱۰ تصمیم', threshold]
+    '10.3': [1, 'Threshold و هزینهٔ ۱۰ تصمیم', threshold]
   };
   if (document.body.dataset.course !== 'python' || !demos[lesson]) return;
   const [position, title, start] = demos[lesson];
@@ -18,7 +18,7 @@
   const area = document.createElement('section');
   area.className = 'demo';
   area.setAttribute('aria-label', title);
-  area.innerHTML = `<div class="demo-top"><b>آزمایش کوتاه</b><small>شبیه‌سازی در مرورگر · بدون اجرای پایتون</small></div>
+  area.innerHTML = `<div class="demo-top"><b>آزمایش کوتاه</b><small>شبیه‌سازی در مرورگر · بدون اجرای Python</small></div>
     <h3>${title}</h3><div class="experiment"></div>`;
   target.after(area);
   const box = area.querySelector('.experiment');
@@ -29,7 +29,7 @@
   function greeting() {
     box.innerHTML = `<p>به‌جای نام، یک واژه یا عدد نمونه بنویسید. اگر ورودی خالی باشد چه می‌بینید؟</p>
       <label>ورودی آزمایشی <input type="text" id="demo-name" value="مینا" dir="auto" autocomplete="off" maxlength="32"></label>
-      <div class="value-card"><span>مقدار متغیر <code>student</code></span><b dir="ltr" class="literal"></b></div>
+      <div class="value-card"><span>مقدار Variable <code>student</code></span><b dir="ltr" class="literal"></b></div>
       <div class="value-card"><span>خروجی چاپ</span><strong class="greet" aria-live="polite"></strong></div>
       <small>ورودی ذخیره یا ارسال نمی‌شود. عدد هم در این مرحله متن است.</small>`;
     const field = el('input');
@@ -54,7 +54,7 @@
       const index = grade < 0 || grade > 20 ? 0 : grade >= 17 ? 1 : grade >= 10 ? 2 : 3;
       box.querySelectorAll('.options div').forEach((div, i) => div.classList.toggle('active', i === index));
       const statuses = ['خارج از بازه','ممتاز','قبول','نیاز به تلاش بیشتر'];
-      el('output').textContent = `شاخهٔ ${fa(index+1)} انتخاب شد: ${statuses[index]}.`;
+      el('output').textContent = `حالت ${fa(index+1)} انتخاب شد: ${statuses[index]}.`;
     }
     el('input').addEventListener('input', refresh);
     refresh();
@@ -76,7 +76,7 @@
       });
       el('.total').textContent = `${fa(total)} هزار تومان`;
       el('.step-demo').disabled = i>=costs.length;
-      el('output').textContent = i===costs.length ? 'پایان حلقه؛ جمع نهایی ۲۵ است.' : `خرید بعدی: ${fa(costs[i])} هزار تومان`;
+      el('output').textContent = i===costs.length ? 'پایان Loop؛ جمع نهایی ۲۵ است.' : `خرید بعدی: ${fa(costs[i])} هزار تومان`;
     }
     el('.step-demo').addEventListener('click', ()=>{
       i = Math.min(i + 1, costs.length);
@@ -90,7 +90,7 @@
   }
 
   function axes() {
-    box.innerHTML = `<p>هر سطر یک نفر و هر ستون یک روز است. با تغییر محور ببینید کدام بُعد باقی می‌ماند.</p>
+    box.innerHTML = `<p>هر سطر یک نفر و هر ستون یک روز است. با تغییر Axis ببینید کدام بُعد باقی می‌ماند.</p>
       <div class="buttons"><button type="button" data-axis="0">جمع هر روز</button><button type="button" data-axis="1">جمع هر نفر</button></div>
       <div class="matrix" dir="ltr"></div><output dir="ltr" aria-live="polite"></output>`;
     const values = [[10, 20, 30], [15, 5, 25]];
@@ -134,7 +134,7 @@
   function threshold() {
     const scores = [.95, .8, .7, .4, .78, .55, .35, .27, .2, .14];
     box.innerHTML = `<p>برای همان ۱۰ درخواست، نمره‌های فرضی تعیین کرده‌ایم. چهار مورد اول واقعاً مهم‌اند. از دست دادن هر کدام، پنج برابر یک هشدار بی‌جا هزینه دارد.</p>
-      <label>آستانه <strong class="now"></strong><input dir="ltr" type="range" min="0" max="100" value="50"></label>
+      <label>Threshold <strong class="now"></strong><input dir="ltr" type="range" min="0" max="100" value="50"></label>
       <div class="threshold-grid" dir="ltr"></div><output aria-live="polite"></output><small>TP: درست پیدا شد · FN: جا ماند · FP: هشدار اضافه · TN: درست رد شد</small>`;
     function refresh() {
       const t = Number(el('input').value)/100;

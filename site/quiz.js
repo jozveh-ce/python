@@ -79,7 +79,7 @@
     }
   } else if (one('#resume')) {
     const last = storage.get(course + '.last', null);
-    const lessons = many('.block a');
+    const lessons = many('.block a[data-lesson]');
     const lastLink = lessons.find(el => el.dataset.lesson === last);
     if (lastLink) {
       const pos = lessons.indexOf(lastLink);
@@ -150,43 +150,58 @@
       setTimeout(() => {btn.textContent = 'کپی کد';}, 2000);
     });
   });
-  const digest = async (n, answer) => {
-    const input = new TextEncoder().encode(`jozveh:${here}:${n}:${answer}`);
-    const buf = await crypto.subtle.digest('SHA-256', input);
-    return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
-  };
-  const quiz = one('.quiz');
-  if (!quiz) return;
-  const fields = many('fieldset',quiz);
-  const score = one('.score',quiz);
-  const submit = one('.grade',quiz);
-  if (!window.crypto?.subtle) {
-    score.textContent = 'پاسخ‌های تشریحی پایین صفحه در دسترس‌اند.';
-    submit.disabled = true;
-    return;
+  async function digest(scope, number, answer) {
+    const bytes = new TextEncoder().encode(`jozveh:${scope}:${number}:${answer}`);
+    const result = await crypto.subtle.digest('SHA-256', bytes);
+    return [...new Uint8Array(result)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
   }
-  fields.forEach(row => row.addEventListener('change', () => {
-    score.textContent = '';
-    one('.result',row).textContent = '';
-  }));
-  submit.addEventListener('click', async () => {
-    let correct = 0;
+  many('.quiz').forEach(quiz => {
+    const fields = many('fieldset', quiz);
+    const score = one('.score', quiz);
+    const submit = one('.grade', quiz);
+    const scope = quiz.dataset.id || here;
     const keys = JSON.parse(quiz.dataset.keys);
-    for (const [i, row] of fields.entries()) {
-      const chosen = one('input:checked', row);
-      const report = one('.result',row);
-      const ok = chosen && (await digest(i+1, chosen.value)) === keys[i];
-      report.className = 'result ' + (!chosen ? '' : ok ? 'yes':'no');
-      report.textContent = !chosen ? 'بی‌پاسخ' : ok ? '✓ درست' : 'هنوز نه؛ یک بار دیگر فکر کنید.';
-      if (ok) correct++;
+    let revision = 0;
+    if (!window.crypto?.subtle) {
+      score.textContent = 'در این مرورگر پاسخ تشریحی زیر آزمون را بخوانید.';
+      submit.disabled = true;
+      return;
     }
-    score.textContent = `امتیاز: ${fa(correct)} از ${fa(fields.length)}`;
-  });
-  one('.reset',quiz).addEventListener('click', () => {
-    fields.forEach(row => {
-      many('input',row).forEach(input=>{input.checked=false;});
-      one('.result',row).textContent = '';
+    function clear() {
+      revision++;
+      submit.disabled = false;
+      score.textContent = '';
+    }
+    fields.forEach(row => row.addEventListener('change', () => {
+      clear();
+      one('.result', row).textContent = '';
+      one('.result', row).className = 'result';
+    }));
+    submit.addEventListener('click', async () => {
+      const token = ++revision;
+      submit.disabled = true;
+      const selected = fields.map(row => one('input:checked',row)?.value);
+      const validity = await Promise.all(selected.map(async (v,i) => v && (await digest(scope,i+1,v)) === keys[i]));
+      if (revision !== token) return;
+      let correct = 0;
+      fields.forEach((row, i) => {
+        const report = one('.result',row);
+        const ok = validity[i];
+        report.className = 'result ' + (!selected[i] ? '' : ok ? 'yes' : 'no');
+        report.textContent = !selected[i] ? 'بی‌پاسخ' : ok ? '✓ درست' : 'هنوز نه؛ یک بار دیگر فکر کنید.';
+        if (ok) correct++;
+      });
+      score.textContent = `امتیاز: ${fa(correct)} از ${fa(fields.length)}`;
+      submit.disabled = false;
     });
-    score.textContent = '';
+    one('.reset', quiz).addEventListener('click', () => {
+      clear();
+      fields.forEach(row => {
+        many('input',row).forEach(input => {input.checked=false;});
+        const msg = one('.result',row);
+        msg.textContent = '';
+        msg.className = 'result';
+      });
+    });
   });
 })();

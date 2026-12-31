@@ -1,9 +1,11 @@
 """Command-line interface for local CSV summaries."""
+
 import argparse
 import csv
 import json
 import sys
 from pathlib import Path
+
 from .core import summarize
 
 
