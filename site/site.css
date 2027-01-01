@@ -40,3 +40,30 @@ fieldset{border:1px solid var(--edge);margin:16px 0;border-radius:15px;min-width
 .chapter-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-start;margin-top:12px}.chapter-actions a{display:inline-flex;border:1px solid var(--edge);color:var(--primary);text-decoration:none;padding:.28rem .78rem;border-radius:10px;font-size:.84rem;background:var(--panel);font-weight:650}.chapter-actions a:hover{border-color:var(--primary)}
 .assessment-note{padding:.75rem 1rem;background:var(--raised);border-right:3px solid var(--primary);border-radius:.75rem;color:var(--text);font-size:.95rem}.quiz[data-kind="chapter"]{border:1px solid var(--primary);border-radius:1rem;padding:.8rem;box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 4%,transparent)}.quiz[data-kind="chapter"] fieldset{background:var(--panel)}.reader .question-foot{gap:10px;flex-wrap:wrap}.quiz .result{min-height:1.5rem}.quiz .grade:disabled{opacity:.55}.md summary{color:var(--blue)}.md pre code{white-space:pre;direction:ltr}.block .name{unicode-bidi:plaintext}.name,.block h3{overflow-wrap:anywhere}
 @media(max-width:650px){.quiz[data-kind="chapter"]{padding:.42rem}.chapter-actions a{font-size:.8rem}.reader .question-foot{display:flex;align-items:stretch}.reader .question-foot span{flex-basis:100%}.hero h1{font-size:2.14rem}}
+
+/* Prediction exercises: keep the question and code visible until the reader asks for the answer. */
+.stack a.to-lab{color:var(--primary);border-color:var(--primary)}
+.lab-lead{border-inline-start:3px solid var(--primary);padding-inline-start:1.15rem;margin:2.6rem 0 1.4rem}
+.reader .lab-lead h2{border:0;margin:0;padding:0;font-size:1.36rem;line-height:1.85}
+.reader .lab-lead blockquote{border:0;padding:0;background:none;color:var(--soft);font-size:.9rem;margin-block:.75rem}
+.example-card{border:1px solid var(--edge);border-radius:18px;background:var(--panel);margin:1.1rem 0 1.5rem;padding:1rem 1.12rem;min-width:0}
+.reader .example-card h3{display:inline-block;margin:0;color:var(--primary);font-size:1rem;font-weight:730}
+.reader .example-card p{margin:.45rem 0 .85rem}
+.reader .example-card .codebox{margin:.55rem 0 1rem}
+.reader .example-card details{background:var(--raised);padding:.5rem .9rem;margin:0;min-width:0}
+@media screen{.example-card details.worked-result:not([open])>:not(summary){display:none}}
+.reader .example-card summary{color:var(--blue);font-size:.92rem;line-height:2.1}
+.reader .example-card .output{margin:.6rem 0 1rem;background:var(--code)}
+.example-card strong{color:var(--bright)}
+.study-coach{margin:1.25rem 0;border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:1rem 1.3rem}
+.study-coach summary{color:var(--primary);font-weight:740;line-height:1.96}
+.study-coach[open] summary{border-bottom:1px solid var(--edge);padding-bottom:.68rem}
+.study-coach h3{font-size:1.12rem;line-height:1.8;color:var(--bright);margin-top:1.5rem}
+.study-coach table{display:block;overflow-x:auto;border-collapse:collapse;line-height:1.9;font-size:.9rem}
+.study-coach td,.study-coach th{padding:.65rem .9rem;text-align:start;border:1px solid var(--edge);min-width:8em}
+.study-coach th{color:var(--primary);background:var(--raised)}
+.study-coach :is(pre,code){direction:ltr;unicode-bidi:isolate;overflow-wrap:normal}
+.study-coach pre{overflow:auto;text-align:left;padding:1rem;background:var(--code);border:1px solid var(--edge);border-radius:12px}
+.study-coach p code{overflow-wrap:anywhere}
+@media(max-width:650px){.reader .lab-lead h2{font-size:1.13rem}.lab-lead{padding-inline-start:.75rem}.example-card,.study-coach{padding:.8rem}.reader .example-card details{padding:.4rem .6rem}.reader .example-card p{font-size:.97rem}}
+@media print{.reader details.worked-result>*{display:block!important}.example-card{break-inside:avoid}}

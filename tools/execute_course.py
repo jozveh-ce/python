@@ -95,6 +95,12 @@ def verify(path, write_outputs, required):
                 if output.get('name')=='stderr' and text.strip():
                     print('Warning',c.id,text[:170])
     nb.cells=nb.cells[:count]
+    # Test not just execution, but the results the worked answers rely on.
+    worked = [c for c in nb.cells if 'worked-example' in c.metadata.get('tags', [])]
+    assert len(worked) == 2, (lid, 'expected two worked examples')
+    for demo in worked:
+        output = ''.join(o.get('text', '') for o in demo.outputs if o.get('name') == 'stdout')
+        assert output.rstrip('\n') == demo.metadata['expected_stdout'], (lid, demo.id, output)
     nbformat.validate(nb)
     if write_outputs:
         path.write_text(nbformat.writes(nb,version=4).rstrip()+'\n',encoding='utf-8',newline='\n')

@@ -193,6 +193,9 @@ def home(pages, image_count):
     hours = round(sum(p['meta']['duration_minutes'] for p in pages)/60)
     counters = [(len(pages),'درس'),(questions,'پرسش'),(exercises,'تمرین'),(image_count,'تصویر'),(hours,'ساعت')]
     metrics = ''.join(f'<div><b>{fa(number)}</b>{title}</div>' for number,title in counters)
+    guide_md = (ROOT/'STUDY.md').read_text(encoding='utf-8')
+    guide_text = guide_md.split('## تمرین مستقل و مسیر رفع اشکال', 1)[1].strip().removesuffix('</div>')
+    study_guide = MD.render(guide_text)
     setup = MD.render((SRC/'setup.md').read_text(encoding='utf-8'))
     return f'''<main id="main" class="container">
     <div class="hero"><div><div class="eyebrow">مهندسی کامپیوتر · مسیر {fa(COURSE['number'])}</div>
@@ -200,6 +203,8 @@ def home(pages, image_count):
     <div class="buttons"><a class="btn main" href="{pages[0]['page']}">شروع از صفر ←</a><a class="btn" href="{ZIP}" download>دانلود دوره ↓</a><a class="btn" href="#setup">روش اجرا</a>{OFFLINE_BUTTON}</div><div class="resume"><a id="resume" hidden></a></div></div>{hero_art()}</div>
     <div class="metrics">{metrics}</div>
     <details class="guide" id="setup"><summary>اولین بار است؟ راه‌اندازی و روش مطالعه</summary>{setup}</details>
+    <details class="study-coach" id="practice"><summary>راهنمای خودآموز · {fa(2*len(pages))} مثال حل‌شده و مسیر رفع اشکال</summary>
+    <p><a href="{pages[0]['page']}#worked-lab">دو مثال درس اول ←</a></p>{study_guide}</details>
     <section id="lessons"><div class="between title-row"><div><div class="eyebrow">فهرست مسیر</div><h2>از کجا ادامه می‌دهید؟</h2></div>
     <input class="search" type="search" id="search" placeholder="{H(COURSE['search'])}" aria-label="جست‌وجوی درس"></div>
     <div class="between micro"><span id="count">فهرست همهٔ درس‌ها</span><span>پیشرفت فقط در این مرورگر ذخیره می‌شود.</span></div><span class="meter"><span style="width:0"></span></span>
@@ -269,14 +274,22 @@ def reader(pages,index,folder):
     headings,parts = [], []
     def heading(match):
         text = match.group(1)
-        anchor = 'chapter-exam' if text.startswith('آزمون فصل ') else f's{len(headings)+1}'
+        anchor = 'worked-lab' if 'مثال‌های حل‌شده' in text else ('chapter-exam' if text.startswith('آزمون فصل ') else f's{len(headings)+1}')
         desc = re.sub(r'^[^\w\u0600-\u06ff]*','',plain(text))
         headings.append(f'<a href="#{anchor}">{H(desc)}</a>')
         return f'<h2 id="{anchor}">{text}</h2>'
     for pos,c in enumerate(lesson['nb']['cells']):
         s = source(c)
+        tags = c.get('metadata', {}).get('tags', [])
         if c['cell_type']=='code':
-            parts.append(block(c,lid,pos,folder))
+            rendered = block(c, lid, pos, folder)
+            if 'worked-example' in tags:
+                markup, marker, transcript = rendered.partition('<div class="output">')
+                if not marker:
+                    raise ValueError(f'Missing worked output in {lid}: {pos}')
+                rendered = (markup + '<details class="worked-result"><summary>نمایش خروجی و دلیل آن</summary>'
+                            + marker + transcript)
+            parts.append(rendered)
             continue
         if '## ✅ پرسش‌های پایان درس' in s:
             content = quiz(s,lesson['keys'])
@@ -291,8 +304,14 @@ def reader(pages,index,folder):
         if '<h1>' in content and '<table>' in content:
             content = re.sub(r'<table>.*?</table>', compact_facts, content, count=1, flags=re.S)
         content = re.sub(r'<h2>(.*?)</h2>',heading,content)
-        parts.append(f'<section class="md">{content}</section>')
+        if 'worked-question' in tags:
+            parts.append('<section class="example-card">')
+        css = 'md lab-lead' if 'worked-intro' in tags else 'md'
+        parts.append(f'<section class="{css}">{content}</section>')
+        if 'worked-answer' in tags:
+            parts.append('</details></section>')
     body='\n'.join(parts)
+    assert body.count('class="worked-result"') == 2 and body.count('id="worked-lab"') == 1, lid
     assert body.count('class="quiz"') == 1+bool(lesson['exam']) and 'جمع‌بندی' in body and 'پاسخ پیشنهادی تمرین ۳' in body
     def direction(delta):
         idx = index+delta
@@ -305,7 +324,7 @@ def reader(pages,index,folder):
     return f'''<main id="main" class="container layout"><div class="reader">
     <div class="between micro"><a href="../index.html#lessons">فهرست درس‌ها</a><span>درس {fa(index+1)} از {fa(len(pages))}</span></div>
     <span class="meter"><span style="width:{100*(index+1)/len(pages):.2f}%"></span></span>
-    <div class="stack"><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط Notebook</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
+    <div class="stack"><a class="pill to-lab" href="#worked-lab">مثال‌های حل‌شده</a><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط Notebook</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
     <article>{body}</article><button class="finish" type="button" aria-pressed="false">خواندن این درس را تمام کردم</button>
     <nav class="nav" aria-label="جابه‌جایی بین درس‌ها">{direction(-1)}{direction(1)}</nav></div>
     <aside class="rail" aria-label="فهرست این درس"><h3>در این درس</h3>{''.join(headings)}<hr><a href="../index.html#lessons">همهٔ درس‌ها</a><a href="../{PDF}">برگهٔ مرور ↓</a></aside></main>'''

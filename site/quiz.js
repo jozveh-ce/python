@@ -109,6 +109,7 @@
     };
     field.addEventListener('input', search);
     if (location.hash === '#setup') one('#setup').open = true;
+    if (location.hash === '#practice') one('#practice').open = true;
     many('a[href="#setup"]').forEach(a => a.addEventListener('click', () => {one('#setup').open = true;}));
   }
   const dialog = one('dialog');
