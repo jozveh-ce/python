@@ -6,6 +6,10 @@
 
 **[اولین درس](https://jozveh-ce.github.io/python/01-first-steps/01-hello.html)** · [سایت و جست‌وجو](https://jozveh-ce.github.io/python/) · [بستهٔ Notebook و پروژه‌ها](https://jozveh-ce.github.io/python/downloads/python-lessons.zip) · [مطالعهٔ آفلاین](https://jozveh-ce.github.io/python/downloads/python-offline.zip) · [برگهٔ مرور PDF](cheatsheet/python-cheatsheet-fa.pdf)
 
+**[کارگاه‌های ۱۱ فصل](https://jozveh-ce.github.io/python/#workshops)** · [پروژهٔ تکمیلی: پیش‌بینی برای مشتری جدید](https://jozveh-ce.github.io/python/11-applied-ai/04-ai-project.html#project-lab)
+
+در پایان هر فصل، یک مسئله را در سه مرحله حل کنید. جواب عددی را در مرورگر بسنجید، روش را بنویسید و حالت مرزی را با پاسخ تشریحی مقایسه کنید. در Notebook، پروژه و Testها را با بستهٔ کامل اجرا کنید.
+
 اولین `print` و `input` را امتحان کنید. بعد به سراغ Function، OOP، Debugging و ساخت CLI بروید. چهار فصل پایانی به NumPy، pandas، Matplotlib، SciPy، scikit-learn و آشنایی عملی با PyTorch اختصاص دارند.
 
 **۴۴ درس · ۱۱ آزمون فصل · ۲۶۴ سؤال · ۱۷۶ تمرین** · مسیر ۰۱ از [جزوه · مهندسی کامپیوتر به فارسی](https://github.com/jozveh-ce) · [همهٔ مسیرها](https://github.com/jozveh-ce/roadmap)

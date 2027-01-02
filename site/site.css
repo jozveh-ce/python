@@ -67,3 +67,48 @@ fieldset{border:1px solid var(--edge);margin:16px 0;border-radius:15px;min-width
 .study-coach p code{overflow-wrap:anywhere}
 @media(max-width:650px){.reader .lab-lead h2{font-size:1.13rem}.lab-lead{padding-inline-start:.75rem}.example-card,.study-coach{padding:.8rem}.reader .example-card details{padding:.4rem .6rem}.reader .example-card p{font-size:.97rem}}
 @media print{.reader details.worked-result>*{display:block!important}.example-card{break-inside:avoid}}
+
+/* Chapter workshops: all states use the existing night and daylight palettes. */
+.bench-deck,.md.field-work,.md.lab-task {
+  margin-block:1.35rem; padding:clamp(.9rem,3vw,1.6rem); border:1px solid var(--edge);
+  border-radius:1.2rem; background:linear-gradient(140deg,transparent 60%,color-mix(in srgb,var(--primary) 7%,transparent)),var(--panel)
+}
+.bench-deck:target,.md.field-work:has(:target),.md.lab-task:has(:target){border-color:var(--primary)}
+.bench-title,.bench-entry,.bench-bonus{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:space-between}
+.bench-deck h2,.md.field-work h2,.md.lab-task h2{margin:0;border:0;padding:0;color:var(--bright)}
+.bench-deck p,.bench-form small{color:var(--soft);font-size:.9rem}
+.bench-deck p{margin:.8rem 0}
+.bench-finish,.bench-link,.bench-bonus a,.bench-menu summary{background:var(--raised);border:1px solid var(--edge);border-radius:.8rem;text-decoration:none}
+.bench-finish{padding:.55rem .95rem;font-size:.94rem;color:var(--primary);font-weight:bold}
+.bench-finish span{display:block;color:var(--soft);font-size:.76rem;font-weight:500}
+.bench-menu summary{padding:.68rem 1rem;color:var(--primary);cursor:pointer;font-weight:650}
+.bench-deck .bench-count,.bench-steps{display:inline-block;color:var(--soft);font-weight:500;font-size:.82rem;margin-inline-start:.65rem}
+.bench-grid{display:grid;gap:.55rem;margin-top:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr))}
+.bench-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.8rem;background:var(--code)}
+.bench-link span{color:var(--primary);font-weight:750;font-variant-numeric:tabular-nums}
+.bench-link strong{font-weight:600;font-size:.9rem;line-height:1.7}
+.bench-link small{color:var(--blue);font-size:.76rem;white-space:nowrap}
+.bench-done small,.bench-steps[data-level="3"],#guess-response[data-status="ok"]{color:var(--good)}
+.bench-bonus{justify-content:flex-start;margin-top:.8rem;gap:.5rem;font-size:.84rem}
+.bench-bonus a{padding:.24rem .65rem;color:var(--blue)}
+.bench-deck a:hover,.bench-menu summary:hover,.bench-done{border-color:var(--primary)}
+.bench-form{margin:1.1rem 0;padding:1rem;border-radius:.95rem;background:var(--code);border:1px solid var(--edge)}
+.bench-entry{margin:.5rem 0;align-items:stretch}
+.bench-entry input{flex:1 1 8rem;width:100%;min-width:0;background:var(--panel);border:1px solid var(--edge);color:var(--bright);font-size:1.1rem;text-align:center;padding:.45rem;border-radius:.65rem}
+.bench-entry button{background:var(--primary);color:var(--bg);border:none;border-radius:.65rem;padding:.5rem 1.15rem;font-weight:750;cursor:pointer;flex:0 1 auto}
+.bench-checks{display:flex;flex-direction:column;gap:.35rem;margin:.75rem 0;font-size:.9rem}
+.bench-checks label{display:flex;gap:.55rem;align-items:baseline;cursor:pointer}
+.bench-checks input{accent-color:var(--primary);width:1rem;height:1rem;flex-shrink:0;margin:0;align-self:flex-start;margin-top:.36rem}
+#guess-response:not(:empty){padding:.35rem 0;font-size:.9rem}
+#guess-response[data-status="retry"]{color:var(--warn)}
+.bench-reset{border:1px solid var(--edge);color:var(--blue);background:var(--panel);border-radius:.65rem;padding:.32rem .7rem;cursor:pointer}
+.bench-form small{font-size:.8rem;flex:1 1 11rem}
+.bench-form :focus-visible,.bench-deck :focus-visible,.lab-reference>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.stack a.to-field{border-color:var(--primary);color:var(--primary)}
+.lab-reference{min-width:0;margin-bottom:1.1rem}
+.lab-reference>summary{padding:.7rem .95rem;color:var(--primary);font-weight:650;background:var(--code);border-radius:.75rem;border:1px solid var(--edge);cursor:pointer}
+@media(max-width:500px){.bench-entry button,.bench-finish{width:100%}.bench-form{padding:.8rem}.bench-deck .bench-count{display:block;margin:0}.bench-link{padding:.65rem;gap:.48rem}.bench-link strong{font-size:.86rem}}
+@media print{.bench-form{display:none}.bench-deck,.md.field-work,.md.lab-task{background:none}}
+.quiz .result details.bench-reason{margin:.55rem 0 0;border-radius:.65rem;background:var(--panel);border:1px solid var(--edge);padding:.5rem .75rem;color:var(--text)}
+.quiz .bench-reason summary{color:var(--blue);font-weight:600;cursor:pointer}
+.quiz .bench-reason p{font-size:.9rem;font-weight:400;line-height:2;margin:.55rem 0 .15rem}

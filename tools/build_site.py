@@ -169,6 +169,45 @@ def shell(title, description, page, content, count, lid='', prefix=''):
 </body></html>'''
 
 
+def practice_deck(pages):
+    links = []
+    extras = []
+    for p in pages:
+        chapter = p['meta'].get('workshop')
+        if chapter:
+            links.append(
+                f'<a class="bench-link" data-bench-id="{H(p["id"])}" href="{p["page"]}#workshop">'
+                f'<span>{fa(str(chapter["unit"]).zfill(2))}</span>'
+                f'<strong>{H(chapter["title"])}</strong><small>شروع ←</small></a>'
+            )
+        if 'deep_lab' in p['meta']:
+            extras.append(f'<a href="{p["page"]}#deep-lab">{H(p["meta"]["deep_lab"])}</a>')
+    assert len(links) == len(COURSE['modules'])
+    graduation = pages[-1]
+    more = '<div class="bench-bonus"><strong>مطالعهٔ پیشرفته</strong>' + ''.join(extras) + '</div>' if extras else ''
+    return f"""<section class="bench-deck" id="workshops" aria-labelledby="deck-title">
+    <div class="bench-title"><div><div class="eyebrow">تمرین مستقل · {fa(len(links))} فصل</div>
+    <h2 id="deck-title">کارگاه‌های مسیر</h2></div>
+    <a class="bench-finish" href="{graduation['page']}#project-lab"><span>پروژهٔ تکمیلی</span> {H(graduation['meta']['project_lab'])} ←</a></div>
+    <p>هر فصل یک مسئلهٔ تازه دارد. جواب کوتاه را امتحان کنید، روش را توضیح دهید و یک حالت مرزی را بسنجید.</p>
+    <details class="bench-menu"><summary>انتخاب کارگاه <span class="bench-count" aria-live="polite"></span></summary>
+    <div class="bench-grid">{''.join(links)}</div></details>{more}</section>"""
+
+
+def practice_box(lesson):
+    task = lesson['meta']['workshop']
+    return f"""<form class="bench-form" data-answer="{H(task['answer'])}" data-hint="{H(task['hint'])}" novalidate>
+    <div class="bench-title"><label for="guess">جواب مرحلهٔ ۱</label><span class="bench-steps" aria-live="polite"></span></div>
+    <div class="bench-entry"><input id="guess" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="20"
+    aria-describedby="guess-response" placeholder="فقط عدد" required>
+    <button type="submit">بررسی جواب</button></div>
+    <div id="guess-response" role="status" aria-live="polite"></div>
+    <div class="bench-checks"><label><input type="checkbox">روش حل را بدون نگاه به پاسخ نوشتم.</label>
+    <label><input type="checkbox">چالش را با راه‌حل مقایسه کردم.</label></div>
+    <div class="bench-title"><small>دو مرحلهٔ آخر خودسنجی‌اند؛ پیشرفت در همین مرورگر می‌ماند.</small>
+    <button type="button" class="bench-reset">از نو</button></div></form>"""
+
+
 def home(pages, image_count):
     cards = []
     for index, (module, info) in enumerate(COURSE['modules'].items(),1):
@@ -202,6 +241,7 @@ def home(pages, image_count):
     <h1>{COURSE['heading']}</h1><p>{COURSE['intro']}</p>
     <div class="buttons"><a class="btn main" href="{pages[0]['page']}">شروع از صفر ←</a><a class="btn" href="{ZIP}" download>دانلود دوره ↓</a><a class="btn" href="#setup">روش اجرا</a>{OFFLINE_BUTTON}</div><div class="resume"><a id="resume" hidden></a></div></div>{hero_art()}</div>
     <div class="metrics">{metrics}</div>
+    {practice_deck(pages)}
     <details class="guide" id="setup"><summary>اولین بار است؟ راه‌اندازی و روش مطالعه</summary>{setup}</details>
     <details class="study-coach" id="practice"><summary>راهنمای خودآموز · {fa(2*len(pages))} مثال حل‌شده و مسیر رفع اشکال</summary>
     <p><a href="{pages[0]['page']}#worked-lab">دو مثال درس اول ←</a></p>{study_guide}</details>
@@ -272,9 +312,23 @@ def reader(pages,index,folder):
     lesson = pages[index]
     lid = lesson['id']
     headings,parts = [], []
+    if lesson['meta'].get('workshop'):
+        practice_link = '<a class="pill to-field" href="#workshop">کارگاه فصل</a>'
+    else:
+        practice_link = '<a class="pill" href="../index.html#workshops">کارگاه‌ها</a>'
+    if lesson['meta'].get('project_lab'):
+        practice_link += '<a class="pill" href="#project-lab">پروژهٔ تکمیلی</a>'
+    if lesson['meta'].get('deep_lab'):
+        practice_link += '<a class="pill" href="#deep-lab">بررسی پیشرفته</a>'
     def heading(match):
         text = match.group(1)
         anchor = 'worked-lab' if 'مثال‌های حل‌شده' in text else ('chapter-exam' if text.startswith('آزمون فصل ') else f's{len(headings)+1}')
+        if 'کارگاه فصل ·' in text:
+            anchor = 'workshop'
+        elif 'پروژهٔ تکمیلی ·' in text:
+            anchor = 'project-lab'
+        elif 'بررسی پیشرفته ·' in text:
+            anchor = 'deep-lab'
         desc = re.sub(r'^[^\w\u0600-\u06ff]*','',plain(text))
         headings.append(f'<a href="#{anchor}">{H(desc)}</a>')
         return f'<h2 id="{anchor}">{text}</h2>'
@@ -289,6 +343,9 @@ def reader(pages,index,folder):
                     raise ValueError(f'Missing worked output in {lid}: {pos}')
                 rendered = (markup + '<details class="worked-result"><summary>نمایش خروجی و دلیل آن</summary>'
                             + marker + transcript)
+            if 'challenge-example' in tags:
+                rendered = ('<details class="lab-reference"><summary>نمایش کد مرجع، Testها و خروجی اجرا</summary>'
+                            + rendered + '</details>')
             parts.append(rendered)
             continue
         if '## ✅ پرسش‌های پایان درس' in s:
@@ -307,6 +364,16 @@ def reader(pages,index,folder):
         if 'worked-question' in tags:
             parts.append('<section class="example-card">')
         css = 'md lab-lead' if 'worked-intro' in tags else 'md'
+        if 'field-work' in tags:
+            assert '<details>' in content, lid
+            content = content.replace('<details>', practice_box(lesson) + '<details>', 1)
+            css += ' field-work'
+        elif 'lab-task' in tags:
+            css += ' lab-task'
+        elif '**پرسش ۱: گزینه' in s:
+            css += ' lesson-explanations'
+        elif '**سناریوی ۱: گزینه' in s:
+            css += ' exam-explanations'
         parts.append(f'<section class="{css}">{content}</section>')
         if 'worked-answer' in tags:
             parts.append('</details></section>')
@@ -324,7 +391,7 @@ def reader(pages,index,folder):
     return f'''<main id="main" class="container layout"><div class="reader">
     <div class="between micro"><a href="../index.html#lessons">فهرست درس‌ها</a><span>درس {fa(index+1)} از {fa(len(pages))}</span></div>
     <span class="meter"><span style="width:{100*(index+1)/len(pages):.2f}%"></span></span>
-    <div class="stack"><a class="pill to-lab" href="#worked-lab">مثال‌های حل‌شده</a><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط Notebook</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
+    <div class="stack">{practice_link}<a class="pill to-lab" href="#worked-lab">مثال‌های حل‌شده</a><a class="pill" href="../{ZIP}" download>بستهٔ کامل برای اجرا ↓</a><a class="pill" href="{name}" download>فقط Notebook</a><a class="pill" href="../index.html#setup">روش اجرا</a><a class="pill" href="{REPO}/blob/main/lessons/{lesson['meta']['module']}/{name}">GitHub ↗</a></div>
     <article>{body}</article><button class="finish" type="button" aria-pressed="false">خواندن این درس را تمام کردم</button>
     <nav class="nav" aria-label="جابه‌جایی بین درس‌ها">{direction(-1)}{direction(1)}</nav></div>
     <aside class="rail" aria-label="فهرست این درس"><h3>در این درس</h3>{''.join(headings)}<hr><a href="../index.html#lessons">همهٔ درس‌ها</a><a href="../{PDF}">برگهٔ مرور ↓</a></aside></main>'''

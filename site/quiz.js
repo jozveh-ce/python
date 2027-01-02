@@ -162,6 +162,17 @@
     const submit = one('.grade', quiz);
     const scope = quiz.dataset.id || here;
     const keys = JSON.parse(quiz.dataset.keys);
+    const guide = one(scope === here ? '.lesson-explanations' : '.exam-explanations');
+    const why = guide ? many('details p', guide).filter(p => /^(پرسش|سناریوی) [۱-۹]:/.test(p.textContent.trim())) : [];
+    function explain(report, i) {
+      if (why.length !== fields.length) return;
+      const drawer = document.createElement('details');
+      drawer.className = 'bench-reason';
+      const label = document.createElement('summary');
+      label.textContent = 'چرا؟ توضیح همین سؤال';
+      drawer.append(label, why[i].cloneNode(true));
+      report.append(drawer);
+    }
     let revision = 0;
     if (!window.crypto?.subtle) {
       score.textContent = 'در این مرورگر پاسخ تشریحی زیر آزمون را بخوانید.';
@@ -190,6 +201,7 @@
         const ok = validity[i];
         report.className = 'result ' + (!selected[i] ? '' : ok ? 'yes' : 'no');
         report.textContent = !selected[i] ? 'بی‌پاسخ' : ok ? '✓ درست' : 'هنوز نه؛ یک بار دیگر فکر کنید.';
+        if (selected[i]) explain(report, i);
         if (ok) correct++;
       });
       score.textContent = `امتیاز: ${fa(correct)} از ${fa(fields.length)}`;
@@ -205,4 +217,90 @@
       });
     });
   });
+  // The first stage is checked locally. The other two are self-assessment.
+  const benchKey = id => `${course}.bench.1.${id}`;
+  function readBench(id) {
+    const stored = storage.get(benchKey(id), []);
+    return [0, 1, 2].map(i => Array.isArray(stored) && stored[i] === true);
+  }
+  const bench = one('.bench-form');
+  if (bench) {
+    const guess = one('#guess', bench);
+    const message = one('#guess-response', bench);
+    const boxes = many('input[type=checkbox]', bench);
+    const state = readBench(here);
+    const normalize = value => value.trim()
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/^0+(?=\d)/, '');
+    function refreshBench() {
+      const total = state.filter(Boolean).length;
+      const meter = one('.bench-steps', bench);
+      meter.textContent = `${fa(total)} از ۳ مرحله${total === 3 ? ' · کامل شد ✓' : ''}`;
+      meter.dataset.level = total;
+      boxes.forEach((box, i) => { box.checked = state[i + 1]; });
+      storage.put(benchKey(here), state);
+    }
+    function feedback(text, status) {
+      message.dataset.status = status;
+      message.textContent = text;
+    }
+    if (state[0]) feedback('مرحلهٔ اول را قبلاً درست حل کرده‌اید.', 'ok');
+    boxes.forEach((box, i) => {
+      box.addEventListener('change', () => {
+        state[i + 1] = box.checked;
+        refreshBench();
+      });
+    });
+    guess.addEventListener('input', () => {
+      feedback('', '');
+      guess.removeAttribute('aria-invalid');
+    });
+    bench.addEventListener('submit', event => {
+      event.preventDefault();
+      const value = normalize(guess.value);
+      if (!/^\d+$/.test(value)) {
+        feedback('یک عدد صحیح نامنفی بنویسید، بدون واحد یا علامت.', 'retry');
+        guess.setAttribute('aria-invalid', 'true');
+        guess.focus();
+        return;
+      }
+      const correct = value === bench.dataset.answer;
+      state[0] = correct;
+      feedback(correct ? 'درست است. حالا با دلیل نشان دهید چرا.' : `دوباره امتحان کنید. ${bench.dataset.hint}`, correct ? 'ok' : 'retry');
+      refreshBench();
+    });
+    one('.bench-reset', bench).addEventListener('click', () => {
+      state.fill(false);
+      guess.value = '';
+      guess.removeAttribute('aria-invalid');
+      feedback('این کارگاه از نو شروع شد.', '');
+      refreshBench();
+      guess.focus();
+    });
+    refreshBench();
+  }
+  const menu = one('.bench-menu');
+  if (menu) {
+    const toggleTarget = () => {
+      if (location.hash === '#workshops') menu.open = true;
+    };
+    const showProgress = () => {
+      const links = many('.bench-link', menu);
+      let finished = 0;
+      links.forEach(link => {
+        const count = readBench(link.dataset.benchId).filter(Boolean).length;
+        const complete = count === 3;
+        if (complete) finished++;
+        one('small', link).textContent = complete ? 'کامل ✓' : count ? `${fa(count)} از ۳` : 'شروع ←';
+        link.classList.toggle('bench-done', complete);
+      });
+      one('.bench-count', menu).textContent = `${fa(finished)} از ${fa(links.length)} کامل شده`;
+    };
+    toggleTarget();
+    showProgress();
+    window.addEventListener('hashchange', toggleTarget);
+    window.addEventListener('pageshow', showProgress);
+    window.addEventListener('storage', showProgress);
+  }
 })();

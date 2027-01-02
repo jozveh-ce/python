@@ -98,7 +98,17 @@ def verify(path, write_outputs, required):
     # Test not just execution, but the results the worked answers rely on.
     worked = [c for c in nb.cells if 'worked-example' in c.metadata.get('tags', [])]
     assert len(worked) == 2, (lid, 'expected two worked examples')
-    for demo in worked:
+    challenges = [c for c in nb.cells if 'challenge-example' in c.metadata.get('tags', [])]
+    workshops = [c for c in nb.cells if 'field-work' in c.metadata.get('tags', [])]
+    assert len(workshops) == int(bool(meta.get('chapter_exam'))) == int(bool(meta.get('workshop'))), lid
+    assert len(challenges) == int('project_lab' in meta) + int('deep_lab' in meta), lid
+    if workshops:
+        task = meta['workshop']
+        answer = str(task['answer'])
+        assert answer.isascii() and answer.isdecimal(), (lid, 'workshop answer')
+        localized = answer.translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+        assert task['title'] in workshops[0].source and f'پاسخ مرحلهٔ اول: {localized}**' in workshops[0].source, lid
+    for demo in worked + challenges:
         output = ''.join(o.get('text', '') for o in demo.outputs if o.get('name') == 'stdout')
         assert output.rstrip('\n') == demo.metadata['expected_stdout'], (lid, demo.id, output)
     nbformat.validate(nb)
